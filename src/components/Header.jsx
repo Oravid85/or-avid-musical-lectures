@@ -1,9 +1,9 @@
+import { useEffect, useRef, useState } from "react";
+import { FaBars, FaChevronDown, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
-import { useState, useRef, useEffect } from "react";
-import { FaWhatsapp, FaEnvelope, FaBars, FaChevronDown } from "react-icons/fa";
 import { artistsData } from "../artistdata";
-import { AccessibilityWidget } from "./AccessibilityWidget"; 
-import { useEscapeKey } from "../hooks/useEscapeKey.js"; 
+import { useEscapeKey } from "../hooks/useEscapeKey.js";
+import { AccessibilityWidget } from "./AccessibilityWidget";
 
 export function Header({ accessibility }) {
   const menuRef = useRef(null);
@@ -13,10 +13,14 @@ export function Header({ accessibility }) {
   const location = useLocation();
 
   // סגירת תפריט ראשי בלחיצת Esc בעזרת ה-Hook החדש
-  useEscapeKey(IsMenuOpen, () => {
-    setIsMenuOpen(false);
-    setIsLecturesSubOpen(false);
-  }, buttonRef);
+  useEscapeKey(
+    IsMenuOpen,
+    () => {
+      setIsMenuOpen(false);
+      setIsLecturesSubOpen(false);
+    },
+    buttonRef,
+  );
 
   // גלילה למעלה ואיפוס מצבים בשינוי כתובת
   useEffect(() => {
@@ -29,9 +33,9 @@ export function Header({ accessibility }) {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
-        menuRef.current && 
+        menuRef.current &&
         !menuRef.current.contains(event.target) &&
-        buttonRef.current && 
+        buttonRef.current &&
         !buttonRef.current.contains(event.target)
       ) {
         setIsMenuOpen(false);
@@ -49,9 +53,8 @@ export function Header({ accessibility }) {
 
   return (
     <>
-      <header className="bg-white border-b border-amber-100 fixed top-0 right-0 left-0 z-50 shadow-sm">  
+      <header className="bg-white border-b border-amber-100 fixed top-0 right-0 left-0 z-50 shadow-sm">
         <div className="max-w-5xl mx-auto px-4 md:px-8 py-4 flex justify-between items-center relative">
-          
           {/* צד ימין: כפתור תפריט וכותרת */}
           <div className="flex items-center gap-3">
             <button
@@ -65,11 +68,17 @@ export function Header({ accessibility }) {
             </button>
 
             <div className="flex items-center gap-1.5 font-heebo text-xl sm:text-2xl md:text-3xl font-bold">
-              <Link to="/" className="text-amber-950 hover:text-amber-800 transition-colors">
+              <Link
+                to="/"
+                className="text-amber-950 hover:text-amber-800 transition-colors"
+              >
                 אור אביד
               </Link>
               <span className="text-amber-600 font-normal text-xl">|</span>
-              <Link to="/about-lectures" className="text-amber-600 hover:text-amber-800 font-normal text-lg sm:text-xl transition-colors">
+              <Link
+                to="/about-lectures"
+                className="text-amber-600 hover:text-amber-800 font-normal text-lg sm:text-xl transition-colors"
+              >
                 הרצאות מוזיקליות
               </Link>
             </div>
@@ -100,7 +109,6 @@ export function Header({ accessibility }) {
             {/* כאן שילבנו את רכיב הנגישות בצורה נקייה ומבודדת! */}
             <AccessibilityWidget accessibility={accessibility} />
           </div>
-
         </div>
 
         {/* תפריט הניווט הראשי */}
@@ -108,14 +116,24 @@ export function Header({ accessibility }) {
           <div
             ref={menuRef}
             className={`absolute right-4 top-2 z-50 flex flex-col w-64 md:w-72 space-y-1 bg-white border border-amber-100 shadow-2xl rounded-2xl p-3 font-heebo text-base text-amber-900 transform origin-top transition-all duration-300 ease-in-out ${
-              IsMenuOpen ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0 pointer-events-none"
+              IsMenuOpen
+                ? "scale-y-100 opacity-100"
+                : "scale-y-0 opacity-0 pointer-events-none"
             }`}
           >
-            <Link to="/" onClick={() => setIsMenuOpen(false)} className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors">
+            <Link
+              to="/"
+              onClick={() => setIsMenuOpen(false)}
+              className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors"
+            >
               ברוכים הבאים!
             </Link>
             <div className="border-t border-amber-100 my-1"></div>
-            <Link to="/about-lectures" onClick={() => setIsMenuOpen(false)} className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors">
+            <Link
+              to="/about-lectures"
+              onClick={() => setIsMenuOpen(false)}
+              className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors"
+            >
               מה זה הרצאה מוזיקלית?
             </Link>
             <div className="border-t border-amber-100 my-1"></div>
@@ -125,7 +143,10 @@ export function Header({ accessibility }) {
                 className="w-full flex items-center justify-between rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors text-amber-950 font-semibold cursor-pointer"
               >
                 <span>פירוט ההרצאות</span>
-                <FaChevronDown size={12} className={`transition-transform duration-200 text-amber-700 ${isLecturesSubOpen ? "rotate-180" : ""}`} />
+                <FaChevronDown
+                  size={12}
+                  className={`transition-transform duration-200 text-amber-700 ${isLecturesSubOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {isLecturesSubOpen && (
                 <div className="pr-4 mt-1 space-y-1 border-r-2 border-amber-200 mr-2">
@@ -133,7 +154,10 @@ export function Header({ accessibility }) {
                     <Link
                       key={artist.name}
                       to={`/lectures/${artist.slug}`}
-                      onClick={() => { setIsMenuOpen(false); setIsLecturesSubOpen(false); }}
+                      onClick={() => {
+                        setIsMenuOpen(false);
+                        setIsLecturesSubOpen(false);
+                      }}
                       className="block w-full rounded-xl py-1.5 px-3 text-right hover:bg-amber-50 transition-colors text-sm text-amber-800"
                     >
                       {artist.name}
@@ -143,8 +167,20 @@ export function Header({ accessibility }) {
               )}
             </div>
             <div className="border-t border-amber-100 my-1"></div>
-            <Link to="/about" onClick={() => setIsMenuOpen(false)} className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors">
+            <Link
+              to="/about"
+              onClick={() => setIsMenuOpen(false)}
+              className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors"
+            >
               עלי
+            </Link>
+            <div className="border-t border-amber-100 my-1"></div>
+            <Link
+              to="/blog"
+              onClick={() => setIsMenuOpen(false)}
+              className="block w-full rounded-xl py-2 px-3 text-right hover:bg-amber-50 transition-colors"
+            >
+              בלוג
             </Link>
           </div>
         </div>
