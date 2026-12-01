@@ -22,9 +22,21 @@ export function BlogPage() {
         <h1 className="font-semibold text-3xl mt-4 mb-2 font-assistant text-amber-900">
           בלוג
         </h1>
-        <p className="font-alef text-lg text-gray-700">
-          מאחורי הקלעים של ההרצאות, ציוד, ניסיונות, תובנות וסיפורים מהדרך.
-        </p>
+        <div className="space-y-3 font-alef text-lg text-gray-700 leading-relaxed text-right">
+          <p>
+            מודה. פתחתי את הבלוג הזה קודם כל בשבילי כדי שיהיה לי מקום לשמור בו
+            מחשבות, תובנות וסיכומים שלי מתוך הדרך הזו שאני עובר עם המוזיקה
+            וההרצאות.
+          </p>
+          <p>
+            אבל אני כותב מתוך מחשבה עליכם, שאולי תקראו את זה. אז אני מבטיח לנסות
+            להיות מעניין.
+          </p>
+          <p>
+            חוץ מזה, יש כאן דברים שלא נכנסו להרצאות שלי, ושאולי יהיו מעניינים
+            לקרוא או לשמוע.
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-col">
