@@ -11,9 +11,9 @@ import { Greeting } from "./components/Greeting.jsx";
 import { Header } from "./components/Header";
 import { LecturePage } from "./components/LecturePage";
 import { MusicalLecturesInfo } from "./components/MusicalLecturesInfo.jsx";
+import { RecommendationsSection } from "./components/RecommendationsSection.jsx";
 
 import { artistsData } from "./artistdata";
-import { lecturesCom } from "./lecturesrecom.js";
 import { aboutMe } from "./oravid.js";
 
 import "./App.css";
@@ -57,7 +57,7 @@ export function App() {
     .filter(Boolean)
     .join(" ");
 
-  //  בדיקה האם יש לפחות סממן נגישות פעיל אחד
+  // בדיקה האם יש לפחות סממן נגישות פעיל אחד
   const isAnyAccessibilityActive =
     grayscale ||
     highContrast ||
@@ -110,7 +110,7 @@ export function App() {
         <main
           id="main-content"
           key={location.pathname}
-          className="animate-fade-in"
+          className="flex-1 animate-fade-in"
         >
           <Routes>
             {/* דף הבית */}
@@ -139,11 +139,10 @@ export function App() {
           </Routes>
         </main>
 
-        <BuisnessSection
-          artistsData={artistsData}
-          aboutMe={aboutMe}
-          lecturesCom={lecturesCom}
-        />
+        <BuisnessSection artistsData={artistsData} aboutMe={aboutMe} />
+
+        <RecommendationsSection />
+
         <Footer onOpenTerms={() => setIsTermsOpen(true)} />
 
         <TermsModal
