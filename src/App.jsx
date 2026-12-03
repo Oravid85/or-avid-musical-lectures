@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import ReactGA from "react-ga4";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import NotFoundPage from "./pages/NotFoundPage";
-import { TestPage } from "./pages/TestPage";
 
 import { AboutMe } from "./components/AboutMe.jsx";
 import { BuisnessSection } from "./components/BuisnessSection.jsx";
@@ -131,15 +130,12 @@ export function App() {
             {/* דף Not Found */}
             <Route path="/404" element={<NotFoundPage />} />
 
-            {/* דף Test */}
-            <Route path="/test" element={<TestPage />} />
-
             {/* כל כתובת אחרת מפנה ל-404 */}
             <Route path="*" element={<Navigate to="/404" replace />} />
           </Routes>
         </main>
 
-        <BuisnessSection artistsData={artistsData} aboutMe={aboutMe} />
+        <BuisnessSection aboutMe={aboutMe} />
 
         <RecommendationsSection />
 
