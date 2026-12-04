@@ -1,18 +1,51 @@
 import { useState } from "react";
+import type { BlogClip, BlogPostItem, BlogShortPost } from "../blogMedia";
 import { blogPostsData } from "../blogPostsData";
 
-export function BlogPage() {
-  const [expandedIds, setExpandedIds] = useState({});
-  const [activeVideoId, setActiveVideoId] = useState(null);
+function isShortPost(post: BlogPostItem): post is BlogShortPost {
+  return post.type === "short";
+}
 
-  const togglePost = (id) => {
+function PostClipItem({ clip }: { clip: BlogClip }) {
+  const startParam = clip.startSeconds ? `?start=${clip.startSeconds}` : "";
+
+  return (
+    <figure className="mt-6 pt-4 border-t border-amber-100">
+      <div className="aspect-video w-full max-w-xl mx-auto rounded-xl overflow-hidden border border-amber-200 bg-black">
+        <iframe
+          src={`https://www.youtube.com/embed/${clip.videoId}${startParam}`}
+          title={clip.title}
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="w-full h-full"
+        />
+      </div>
+      {clip.caption && (
+        <figcaption className="mt-2 text-center font-alef text-sm text-gray-600">
+          {clip.caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
+
+export function BlogPage() {
+  const [expandedIds, setExpandedIds] = useState<
+    Record<string | number, boolean>
+  >({});
+  const [activeVideoId, setActiveVideoId] = useState<string | number | null>(
+    null,
+  );
+
+  const togglePost = (id: string | number) => {
     setExpandedIds((prev) => ({
       ...prev,
       [id]: !prev[id],
     }));
   };
 
-  const toggleShortVideo = (id) => {
+  const toggleShortVideo = (id: string | number) => {
     setActiveVideoId((prev) => (prev === id ? null : id));
   };
 
@@ -43,7 +76,7 @@ export function BlogPage() {
         {blogPostsData.map((post, index) => {
           const postKey = post.id || post.slug || index;
 
-          if (post.type === "short") {
+          if (isShortPost(post)) {
             const isPlaying = activeVideoId === postKey;
 
             return (
@@ -191,7 +224,7 @@ export function BlogPage() {
                   </p>
                 )}
 
-                {isExpanded && restParagraphs.length > 0 && (
+                {isExpanded && (
                   <div className="mt-4 space-y-4">
                     {restParagraphs.map((para, pIdx) => (
                       <p
@@ -201,6 +234,12 @@ export function BlogPage() {
                         {para}
                       </p>
                     ))}
+
+                    {(post.clips || [])
+                      .filter((clip): clip is BlogClip => Boolean(clip))
+                      .map((clip) => (
+                        <PostClipItem key={clip.id} clip={clip} />
+                      ))}
                   </div>
                 )}
 

@@ -16,7 +16,7 @@ import { artistsData } from "./artistdata";
 import { aboutMe } from "./oravid.js";
 
 import "./App.css";
-import { BlogPage } from "./components/BlogPage.jsx";
+import { BlogPage } from "./components/BlogPage.tsx";
 import { FocusManager } from "./components/FocusManager.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import { TermsModal } from "./components/TermsModal.jsx";

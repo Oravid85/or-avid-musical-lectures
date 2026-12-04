@@ -1,4 +1,6 @@
-export const shortArisSanZorba = {
+import type { BlogShortPost } from "./blogMedia";
+
+export const shortArisSanZorba: BlogShortPost = {
   id: "short-aris-san-zorba",
   type: "short",
   title: 'לכבוד מי אריס סאן עשה את "זורבה היווני"?',
@@ -7,7 +9,7 @@ export const shortArisSanZorba = {
   url: "https://www.youtube.com/shorts/IduVEd6iIbA",
 };
 
-export const shortElinorOrigin = {
+export const shortElinorOrigin: BlogShortPost = {
   id: "short-elinor-origin",
   type: "short",
   title: 'של מי את "אלינור" באמת?',
@@ -17,7 +19,7 @@ export const shortElinorOrigin = {
   url: "https://www.youtube.com/shorts/WkZ7SXGqtas",
 };
 
-export const shortKapaimPoliker = {
+export const shortKapaimPoliker: BlogShortPost = {
   id: "short-kapaim-poliker",
   type: "short",
   title: 'המקור היווני של "כפיים" (יהודה פוליקר)',
@@ -27,7 +29,7 @@ export const shortKapaimPoliker = {
   url: "https://www.youtube.com/shorts/XnZdZsGAnRI",
 };
 
-export const shortBouzoukiOrGuitar = {
+export const shortBouzoukiOrGuitar: BlogShortPost = {
   id: "short-bouzouki-guitar",
   type: "short",
   title: "בוזוקי או גיטרה חשמלית — איך עוברים ביניהם?",
@@ -37,7 +39,7 @@ export const shortBouzoukiOrGuitar = {
   url: "https://www.youtube.com/shorts/65iARGW1YhA",
 };
 
-export const shortYehudaCaesarTeaser = {
+export const shortYehudaCaesarTeaser: BlogShortPost = {
   id: "short-yehuda-caesar-teaser",
   type: "short",
   title: "איך הקטע הזה קשור לביצועים האחרים? (יהודה קיסר)",

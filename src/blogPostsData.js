@@ -1,19 +1,45 @@
-import pedal1 from "./assets/blogPictures/pedal_01.jpeg";
-import pedal2 from "./assets/blogPictures/pedal_02.jpeg";
-import pedal3 from "./assets/blogPictures/pedal_03.jpeg";
-import or_01 from "./assets/lecturesPictures/or_01.jpg";
-import or_04 from "./assets/lecturesPictures/or_04.jpg";
-import or_08 from "./assets/lecturesPictures/or_08.jpeg";
-
+import { getBlogClip, getBlogImage } from "./blogMedia";
 import {
-    shortArisSanZorba,
-    shortBouzoukiOrGuitar,
-    shortElinorOrigin,
-    shortKapaimPoliker,
-    shortYehudaCaesarTeaser,
+  shortArisSanZorba,
+  shortBouzoukiOrGuitar,
+  shortElinorOrigin,
+  shortKapaimPoliker,
+  shortYehudaCaesarTeaser,
 } from "./blogShortsData";
 
 export const blogPostsData = [
+  {
+    id: "why-give-lectures",
+    slug: "why-give-lectures",
+    title: "למה בכלל לעשות הרצאות?",
+    date: "04-12-2026",
+    paragraphs: [
+      "האמת שיש לי כל מני תשובות לשאלה הזו, ותלוי ביום כנראה אני אענה תשובות שונות.",
+      "אבל אני חושב שיש משהו שמאוד מושך אותי בחיבור הזה שבין מוזיקה, סיפורים מעניינים על איך שירים או מנגינות באו לעולם, וזה שישראל היא מקום קטן וצעיר, אז הכל מרגיש קרוב.",
+      "לפני עשרים שנה גרתי במרכז חדרה, והייתי מדריך בתיכון החקלאי בפרדס חנה. היו לי הרבה נסיעות ארוכות באוטובוסים והליכות ברגל כדי לחשוב, והייתי מדריך צעיר יחסית עם כל מני רעיונות שהסתובבו לי בראש.",
+      "כל הזמן הייתי עסוק בשאלות של איך להגיע לבני הנוער בבית הספר ובמושבה, והאמת שכנראה גם בשאלות על הזהות שלי-עצמי. בחור צעיר, בן 21, רגע אחרי שירות קרבי בגדוד 50 ביהודה ושומרון, שפתאום פוגש בני נוער במציאות אחרת לחלוטין.",
+      'ויום אחד שמעתי שיר של מוקי באוזניות בנסיעה לפרדס חנה שקוראים לו "עוקף מלמעלה", עם הפזמון הזה: "מה זה חופש בכלל, אם לא ניצחון האדם על עצמו. אנחנו אבק בחלל, כל מה שיכולנו להיות ואנחנו לא"',
+      "וזה הבזיק לי בראש: לשירים, למוזיקה שלהם, לאנרגיה שלהם, יש להם יכולת לגעת בנו. להניע אותנו. מישהו אחר כתב אותם, הלחין אותם, עיבד אותם, והם פוגשים אותנו מבחוץ – כאילו שבאו מתוכנו.",
+      "צריך לבנות מערך פעילויות זהות שכולו יהיה מבוסס על שירים פופולאריים.",
+      "אז יש ימים שבהם אני חושב שאני עושה הרצאות כי אני רוצה לנגן, ויש ימים שאני חושב שאני עושה הרצאות כי אני רוצה ללמוד איזה סיפור מעניין ולהביא אותו לעוד אנשים, יש ימים שאני חושב שאני עושה הרצאות כדי לנסות לחנך, ולפעמים פשוט כדי שתהיה לי הזדמנות להרגיש קרוב לדמויות משמעותיות או לשירים שאני מרגיש שאנשים אחרים יצרו אותם, אבל כאילו באו ממני.",
+      "אבל האמת היא כנראה, שבכל אחד מהימים כל התשובות נכונות.",
+    ],
+    photos: [
+      {
+        src: getBlogImage("thinking.jpeg"),
+        alt: "אור צעיר מהורהר באוטובוס ציור",
+      },
+      {
+        src: getBlogImage("the_universe.jpeg"),
+        alt: "צללית בחושך של ילד מסתכל על היקום",
+      },
+      {
+        src: getBlogImage("all_the_answers.jpeg"),
+        alt: "סמן את התשובה הנכונה: כל התשובות נכונות",
+      },
+    ],
+    clips: [getBlogClip("muki-okef-milemala")].filter(Boolean),
+  },
   shortArisSanZorba,
   {
     id: "active-volume-pedal-9v-mod",
@@ -31,9 +57,18 @@ export const blogPostsData = [
       "שורה תחתונה: תזמינו אותי להרצאה. אני חושב עליכם כל שבוע מחדש וממשיך להתחדש ולהשתפר – גם ביצירה של התוכן, וגם ביצירה של החוויה שתתאים לו.",
     ],
     photos: [
-      { src: pedal1, alt: "פדאל ווליום אקטיבי עם תקע החשמל" },
-      { src: pedal2, alt: "סלפי של אור עם גיטרה צהובה, בהרצאה" },
-      { src: pedal3, alt: "פדאל הווליום בתוך הקופסה הקומפקטית" },
+      {
+        src: getBlogImage("pedal_01.jpeg"),
+        alt: "פדאל ווליום אקטיבי עם תקע החשמל",
+      },
+      {
+        src: getBlogImage("pedal_02.jpeg"),
+        alt: "סלפי של אור עם גיטרה צהובה, בהרצאה",
+      },
+      {
+        src: getBlogImage("pedal_03.jpeg"),
+        alt: "פדאל הווליום בתוך הקופסה הקומפקטית",
+      },
     ],
   },
   shortElinorOrigin,
@@ -56,13 +91,16 @@ export const blogPostsData = [
       "מוזמנים באהבה להיכנס, אולי תמצאו בו דברים שיעניינו אתכם. ואשמח מאוד להגיע אליכם, לנגן ולספר על האמנים והיוצרים הישראליים שהשפיעו על הסיפור התרבותי של כולנו.",
     ],
     photos: [
-      { src: or_01, alt: " קלוז-אפ על הבוזוקי של אור בזמן נגינה" },
       {
-        src: or_04,
+        src: getBlogImage("or_01.jpg"),
+        alt: " קלוז-אפ על הבוזוקי של אור בזמן נגינה",
+      },
+      {
+        src: getBlogImage("or_04.jpg"),
         alt: " transferring the cable through the outer casing near the 9V connection",
       },
       {
-        src: or_08,
+        src: getBlogImage("or_08.jpeg"),
         alt: " תמונה של אור מנגן בגיטרה חשמלית, לידו בוזוקי ושולחן עם מחשב ומגבר, ברקע מצגת עם תמונה של משה דיין",
       },
     ],
@@ -126,4 +164,3 @@ export const blogPostsData = [
     photos: [],
   },
 ];
-//sdfsdf
