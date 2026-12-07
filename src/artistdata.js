@@ -5,6 +5,7 @@ import efraimShamir from "./assets/pictures/efraimShamir.png";
 import eurovision from "./assets/pictures/eurovision.png";
 import gidiGov from "./assets/pictures/gidigov.png";
 import Hanukkah from "./assets/pictures/Hanukkah.png";
+import israeliRain from "./assets/pictures/israeliRain.png";
 import margol from "./assets/pictures/margol.png";
 import Poliker from "./assets/pictures/Poliker.png";
 import yehonatanGeffen from "./assets/pictures/yehonatanGeffen.png";
@@ -218,5 +219,17 @@ export const artistsData = [
 נדבר קצת על ההיסטוריה של החג הזה, והשאלות הגדולות שנוגעות אליו, ונראה איך כל שנה במשך שמונה ימים, בין הנרות לסופגניות אנחנו בעצם מתווכחים ויכוחים קשים ומרים על הזהות שלנו, על היהדות שלנו ועל התרבות שלנו. אבל יהיה כיף.`,
     bgColor: "bg-violet-50",
     credit: "האיור נוצר בעזרת AI, ומתייחס לשירי חנוכה המוכרים והמושרים בישראל",
+  },
+
+  {
+    name: "גשם ישראלי",
+    slug: "israeliRain",
+    picture: israeliRain,
+    header: '"באמצע הקיץ פתאום ריח גשם: זכר למה שהיה ונבואה למה שיהיה"',
+    onartist: `אומרים שלאסקימוסים יש 50 מילים שונות לשלג. מה אפשר ללמוד על עצמנו לפי המקום של הגשם בתרבות שלנו? לאורך 100 שנות יצירה בעברית בישראל, הגשם הוא קבוע ומשתנה. כל כך הרבה אומנים שונים כתבו עליו, ושרים עליו לאורך עשורים רבים, והוא עדיין כאן איתנו.`,
+    onlecture: `בשעה של סיפורים, סרטונים, שירים, מוזיקה חיה ותמונות ננסה להבין למה הגשם כל-כך משמעותי לנו, מאיפה הוא בא ולאן הוא הולך, מה קרה לו בשירים שלנו, ומה אפשר ללמוד על עצמנו מזה שהוא תמיד נוכח בשירים שלנו, אבל משתנה תדיר, ולובש משמעויות שונות.`,
+    bgColor: "bg-violet-50",
+    credit:
+      "האיור נוצר בעזרת AI ומתייחס לביטויים שונים של גשם בתרבות הישראלית. הציטוט בראש הדף הוא של יהודה עמיחי.",
   },
 ];
