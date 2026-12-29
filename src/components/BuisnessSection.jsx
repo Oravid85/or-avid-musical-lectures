@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { artistsData } from "../artistdata";
-import lecturePhoto from "../assets/lecturesPictures/or_09.jpeg.jpeg";
+import lecturePhoto from "../assets/lecturesPictures/or_09.jpeg";
 
 import ContactForm from "./form.jsx";
 
