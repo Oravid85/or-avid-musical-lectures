@@ -77,6 +77,14 @@ export const blogClips: BlogClip[] = [
     startSeconds: 1,
     caption: 'מוקי – "עוקף מלמעלה" מילים: מוקי, לחן: מוקי, עיבוד: מוקי',
   },
+
+  {
+    id: "aris-mish-mash",
+    videoId: "CjhWsNWLQOI",
+    title: "אריס סאן - מיש מש",
+    startSeconds: 0,
+    caption: "מיש מש....",
+  },
 ];
 
 export function getBlogClip(id: string): BlogClip | undefined {

@@ -13,3 +13,11 @@ export const mukiOkefMilemalaClip: BlogClip = {
   startSeconds: 0,
   caption: "השיר שממנו נולד לי הרעיון להרצאות לפני 25 שנים. ",
 };
+
+export const mishMash: BlogClip = {
+  id: "aris-mish-mash",
+  videoId: "CjhWsNWLQOI",
+  title: "אריס סאן - מיש מש",
+  startSeconds: 0,
+  caption: "מיש מש.... ",
+};
